@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}follow up plaintes{% endblock %}
+
+{% block content %}
+<section id="follow-section">
+    <div class="container mx-auto p-6 card">
+        <h1 class="text-2xl font-bold mb-2">Follow Your Complaint</h1>
+        <p class="text-gray-500 mb-4">Enter your complaint details to check the status</p>
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="nom_etudiant" placeholder="Name of student" required>
+            <input type="text" name="password" placeholder="plainte_password" required>
+            <button type="submit" class="btn btn-accent">Check Status</button>
+        </form>
+    </div>
+<section id="status-section">
+    {% if plainte %}
+    <div class="status-container">
+        <h2>Status of Complaint</h2>
+        <p><strong>Name of student :</strong> {{ plainte.nom_etudiant }}</p>
+        <p><strong>Room :</strong> {{ plainte.chambre }}</p>
+        <p><strong>Number of dormitory :</strong> {{ plainte.numero_cite }}</p>
+        <p><strong>Type :</strong> {{ plainte.types }}</p>
+        <p><strong>Description :</strong> {{ plainte.description }}</p>
+        <p><strong>Status :</strong> {{ status }}</p>
+    </div>
+{% elif erreur %}
+    <p style="color:red;">{{ erreur }}</p>
+{% endif %}
+        <a href="{% url 'create_plainte' %}" class="btn btn-secondary">Create a New Complaint</a>
+    </div>
+</section>
+
+{% endblock %}

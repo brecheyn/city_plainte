@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="dashboard">
+    <div class="container mt-5">
+        <h2 class="mb-4">Liste des Plaintes</h2>
+
+        <!-- ✅ Zone de messages (notifications) -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="card">
+        <div class="table-wrapper">
+        <table class="table table-bordered table-striped">
+            <thead class="thead-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name of Student</th>
+                    <th>Room</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Submission Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for plainte in plaintes %}
+                <tr>
+                    <td>{{ plainte.id }}</td>
+                    <td>{{ plainte.nom_etudiant }}</td>
+                    <td>{{ plainte.chambre }}</td>
+                    <td>{{ plainte.types }}</td>
+                    <td>{{ plainte.description }}</td>
+                    <td>{{ plainte.date_soumission }}</td>
+                    <td>
+                        <form method="POST" action="{% url 'update_plaint_status' plainte.id %}">
+                            {% csrf_token %}
+                            <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                                <option value="Reçue" {% if plainte.status == 'Reçue' %}selected{% endif %}>Received</option>
+                                <option value="En cours" {% if plainte.status == 'En cours' %}selected{% endif %}>In progress</option>
+                                <option value="Résolue" {% if plainte.status == 'Résolue' %}selected{% endif %}>Resolved</option>
+                                <option value="Rejetée" {% if plainte.status == 'Rejetée' %}selected{% endif %}>Rejected</option>
+                            </select>
+                        </form>
+                    </td>
+                    <td>
+                        <a class="btn btn-sm btn-danger" href="{% url 'plaint_delete' plainte.id %}" onclick="return confirm('Delete this complaint?');">Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center">No complaints found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

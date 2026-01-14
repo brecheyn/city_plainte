@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Plaintes Hub{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/dist/styles.css' %}">
+
+</head>
+<body class="bg-base-100 text-base-content">
+
+<header class="navbar bg-base-100 shadow-md">
+  <div class="flex-1 px-4">
+    <a href="{% url 'home' %}" class="btn btn-ghost normal-case text-xl">
+      <img src="{% static 'images/logo.png' %}" alt="Logo" class="h-8 mr-2 inline" />
+      Plaintes Hub
+    </a>
+  </div>
+  <div class="flex-none px-4 flex items-center">
+    <button id="menu-toggle" class="menu-toggle btn-ghost btn-sm" aria-label="Toggle menu">☰</button>
+    <nav class="px-2">
+      <ul class="menu menu-horizontal px-1">
+        <li><a href="{% url 'home' %}">Accueil</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="{% url 'admin_login' %}" class="btn btn-primary btn-sm">Admin</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container mx-auto p-6">
+  {% block content %}
+  <!-- Contenu spécifique à chaque page -->
+  {% endblock %}
+</main>
+
+<footer class="footer footer-center bg-gray-50 border-t border-gray-200 p-6 text-gray-600">
+  <div>
+    <p>&copy; 2023 Plaintes Hub — Design by Byn. All rights reserved.</p>
+  </div>
+  <div id="contact" class="mt-5">
+    <h3 class="font-bold text-lg mb-2">Contactez-nous</h3>
+    <p>Email : <a href="mailto:contact@plaintes.com" class="link link-primary">contact@plaintes.com</a></p>
+    <p>Téléphone : +123 456 7890</p>
+    <p>Adresse : 123 Main Street, City, Country</p>
+    <div class="mt-2 flex justify-center space-x-6">
+      <a href="#"><img src="{% static 'images/facebook-icon.png' %}" alt="Facebook" class="w-4 h-4" /></a>
+      <a href="#"><img src="{% static 'images/twitter-icon.png' %}" alt="Twitter" class="w-4 h-4" /></a>
+      <a href="#"><img src="{% static 'images/instagram-icon.png' %}" alt="Instagram" class="w-4 h-4" /></a>
+    </div>
+  </div>
+</footer>
+</footer>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

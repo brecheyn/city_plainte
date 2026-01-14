@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<section id="middle" class="container mx-auto px-4 py-12 space-y-16 animate-fade-in">
+
+  <!-- Hero -->
+  <div class="text-center space-y-4 animate-slide-in-down">
+    <div class="hero mx-auto max-w-3xl">
+      <h1 class="text-5xl font-extrabold text-blue-700 drop-shadow">Welcome to Plaintes Hub</h1>
+      <p class="text-lg text-gray-600 font-medium mt-3">Your voice matters. Report and follow up easily.</p>
+    </div>
+  </div>
+
+  <!-- Image + Slogan -->
+  <div class="flex flex-col md:flex-row items-center justify-center gap-10 animate-fade-in-up">
+    <div class="w-full max-w-sm">
+      <img src="{% static 'images/logo.png' %}" alt="Banner" class="w-full h-auto rounded-xl shadow-xl transform hover:scale-105 transition duration-500" />
+      <p class="mt-4 text-center italic text-gray-500">Educating a new generation of leaders</p>
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="flex flex-col md:flex-row justify-center items-center gap-6 animate-zoom-in">
+    <a href="{% url 'create_plainte' %}" class="btn btn-primary px-8 py-3 rounded-lg text-lg shadow hover:scale-105 transition transform duration-300">
+      ✍️ Create a Complaint
+    </a>
+    <a href="{% url 'follow_plainte' %}" class="btn btn-accent px-8 py-3 rounded-lg text-lg shadow hover:scale-105 transition transform duration-300">
+      🔍 Follow Up
+    </a>
+  </div>
+
+  <!-- Features -->
+  <div class="max-w-3xl mx-auto space-y-6 animate-fade-in">
+    <h2 class="text-3xl font-bold text-gray-800 border-b-4 border-blue-500 pb-2">⚙️ Features</h2>
+    <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+      <li>Easy complaint creation</li>
+      <li>Real-time follow-up</li>
+      <li>User-friendly interface</li>
+      <li>Secure and confidential</li>
+    </ul>
+  </div>
+
+  <!-- About Us -->
+  <div id="about" class="max-w-3xl mx-auto space-y-4 animate-fade-in">
+    <h2 class="text-3xl font-bold text-gray-800 border-b-4 border-blue-500 pb-2">📢 About Us</h2>
+    <p class="text-gray-700 leading-relaxed text-lg">
+      We are dedicated to providing a platform for citizens to voice their concerns and ensure they are heard.
+    </p>
+  </div>
+</section>
+{% endblock %}

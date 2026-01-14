@@ -1,0 +1,74 @@
+{% extends 'base.html' %} {% load static %} {% block title %}follow up
+plaintes{% endblock %} {% block content %}
+<section id="create-section">
+  <div class="container mx-auto p-6 card">
+    <h1 class="text-2xl font-bold mb-4">Create a New Complaint</h1>
+    <form method="post" action="{% url 'create_plainte' %}">
+      {% csrf_token %}
+      <div class="form-row">
+        <div>
+          <label for="text">numero_Dormitory</label>
+          <input
+            type="text"
+            name="numero_cite"
+            placeholder="Number of Dormitory"
+            required
+          />
+        </div>
+        <div>
+          <label for="nom_etudiant">Name of student</label>
+          <input
+            type="text"
+            name="nom_etudiant"
+            placeholder="name of student"
+            required
+          />
+        </div>
+        <div>
+          <label for="chambre">Room</label>
+          <input type="text" name="chambre" placeholder="Room" required />
+        </div>
+      </div>
+
+      <label for="types">Types</label>
+      <select id="types" name="types">
+        <option value="Hygiène">Hygiene</option>
+        <option value="Équipement">Equipment</option>
+        <option value="Voisinage">Neighborhood</option>
+        <option value="Autre">Other</option>
+      </select>
+
+      <div class="form-row">
+        <div>
+          <label>Password</label>
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            required
+          />
+        </div>
+        <div>
+          <label>Submission Date</label>
+          <input
+            type="date"
+            name="date_soumission"
+            placeholder="Submission Date"
+            required
+          />
+        </div>
+      </div>
+
+      <label>Description</label>
+      <textarea
+        name="description"
+        placeholder="Description"
+        required
+      ></textarea>
+
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+  </div>
+</section>
+
+{% endblock %}

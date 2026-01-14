@@ -1,0 +1,6 @@
+NPM_BIN_PATH = "C:/Program Files/nodejs/npm.cmd"
+TAILWIND_APP_NAME = 'mytheme' # le nom de l'app que tu vas créer
+INTERNAL_IPS = ["127.0.0.1"]
+
+'tailwind',
+    'mytheme',
