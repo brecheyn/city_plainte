@@ -1,0 +1,27 @@
+{% extends 'base.html' %} {% load static %} {% block title %}follow up
+plaintes{% endblock %} {% block content %}
+<section id="admin-login-section">
+  <div class="container mx-auto p-6 card max-w-md">
+    <h1 class="text-2xl font-bold mb-4">Admin Login</h1>
+    <form method="post">
+      {% csrf_token %}
+      <label>Name</label>
+      <input type="text" name="nom" placeholder="name of Admin" required />
+      <label>Password</label>
+      <input type="password" name="password" placeholder="password" required />
+      <button type="submit" class="btn btn-primary">Connexion</button>
+    </form>
+
+    {% if erreur %}
+    <div class="alert" role="alert">
+      <div>{{ erreur }}</div>
+      <button class="close" aria-label="Close">×</button>
+    </div>
+    {% endif %}
+    <div class="mt-4">
+      <a href="{% url 'home' %}" class="btn btn-secondary">Return to home</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
